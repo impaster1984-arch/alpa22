@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>알파세미나 안내</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #1a365d;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        .header h1 {
+            margin: 0 0 1rem 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        .header p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+        .section {
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        /* 제목 스타일: 왼쪽 파란색 바 포함 */
+        .section-title {
+            color: #2c5282;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #4299e1;
+            padding-left: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #000000;
+            word-break: keep-all;
+        }
+
+        .info-highlight-box {
+            margin-bottom: 1rem;
+            padding: 1.5rem 1.8rem;
+            background-color: #fff5f5;
+            border-radius: 15px;
+            border: 2px solid #feb2b2;
+            box-shadow: 0 4px 6px rgba(229, 62, 62, 0.05);
+        }
+
+        /* 일시 및 장소 전용 박스 스타일 */
+        .schedule-box {
+            background-color: #fffaf0;
+            border: 1px solid #fed7e2;
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin-top: 1rem;
+        }
+        .schedule-item {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+        .free-text {
+            color: #2c5282;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            display: block;
+            padding-left: 1.5rem; /* 오른쪽으로 약간 이동 적용 */
+        }
+        
+        .stat-flex-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 15px 0;
+        }
+
+        .stat-data-list {
+            flex-shrink: 0;
+        }
+        .stat-data-item {
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2d3748;
+            border-left: 4px solid #feb2b2;
+            padding-left: 12px;
+        }
+
+        .arrow-indicator-group {
+            display: flex;
+            gap: 25px;
+            padding: 20px 30px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            border: 2px solid #fed7d7;
+            flex-shrink: 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .arrow-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .arrow-text {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+        .arrow-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+        .down-blue { color: #3182ce; }
+        .up-red { color: #e53e3e; }
+
+        .target-box {
+            padding-left: 2.5rem; 
+        }
+        
+        .target-item {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.6rem;
+            display: block;
+            text-align: left;
+            word-break: keep-all;
+        }
+        .target-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .speaker-info {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .speaker-info h3 {
+            margin-top: 0;
+            color: #2d3748;
+            font-size: 1.3rem;
+        }
+        .speaker-info ul {
+            padding-left: 20px;
+        }
+        .speaker-info li {
+            margin-bottom: 0.5rem;
+        }
+
+        .result-chart {
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .chart-title {
+            margin-top: 0;
+            color: #2c5282;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .chart-item {
+            margin-bottom: 1rem;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.3rem;
+        }
+        .bar-label {
+            width: 70px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            font-weight: bold;
+        }
+        .bar-track {
+            flex-grow: 1;
+            background-color: #edf2f7;
+            border-radius: 4px;
+            height: 28px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .bar-fill.before { background-color: #a0aec0; }
+        .bar-fill.after { background-color: #38a169; }
+
+        .circle-badge {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #3182ce;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        .free-seminar-notice {
+            margin-top: 1.5rem;
+            text-align: center;
+            background-color: #fff5f5;
+            border: 2px dashed #fc8181;
+            padding: 1.2rem;
+            border-radius: 8px;
+            color: #c53030;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background-color: #38a169;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            margin-top: 1.5rem;
+            transition: background-color 0.3s;
+        }
+        .apply-btn:hover { background-color: #2f855a; }
+
+        .contact {
+            text-align: center;
+            padding: 3rem 2rem;
+            background-color: #2c5282;
+            color: white;
+        }
+        .contact .phone {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: #ecc94b;
+        }
+        
+        .color-red { color: #ff0000; }
+        .color-orange { color: #ed8936; }
+        .color-blue { color: #3182ce; }
+        
+        .highlight-word {
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .video-thumbnail-link {
+            display: block;
+            max-width: 560px;
+            margin: 0 auto;
+            text-decoration: none;
+            color: inherit;
+        }
+        .thumbnail-wrapper {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 2px solid #fc8181;
+        }
+        .thumbnail-wrapper img {
+            width: 100%;
+            display: block;
+        }
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 40px;
+            background-color: rgba(255, 0, 0, 0.9);
+            border-radius: 10px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8rem; }
+            .header p { font-size: 0.95rem; }
+            .section { padding: 1.2rem; }
+            .stat-flex-wrapper { flex-direction: column; align-items: center; gap: 20px; }
+            .arrow-indicator-group { width: 100%; justify-content: space-around; }
+            .apply-btn { width: 80%; box-sizing: border-box; }
+            .info-highlight-box { padding: 1rem 1.2rem; }
+            .stat-data-item { font-size: 1rem; }
+            .section-title { font-size: 1.4rem; }
+            .section-subtitle { font-size: 1.1rem; }
+            .target-box { padding-left: 1rem; }
+            .schedule-box { padding: 1.2rem; }
+            .schedule-item { font-size: 1.1rem; }
+            .free-text { font-size: 1.15rem; padding-left: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>&lt;알파세미나 안내&gt;</h1>
+        <p><span class="highlight-word">빅뱅이론</span>과 <span class="highlight-word">진화론</span>의 오류와 조작을 밝히고,<br>성경 창세기를 과학적으로 입증하는 세미나</p>
+    </header>
+
+    <section class="section">
+        <h2 class="section-title">
+            필요성
+            <span class="section-subtitle"><span class="color-red">진화론</span>과 <span class="color-orange">유신진화론</span>을 믿는 그리스도인들이 늘고 있습니다.</span>
+        </h2>
+        
+        <div class="info-highlight-box">
+            <div class="stat-flex-wrapper">
+                <div class="stat-data-list">
+                    <div class="stat-data-item"><strong>2010년:</strong> 창조론(72%), 진화론(23%), 모른다(5%)</div>
+                    <div class="stat-data-item"><strong>2020년:</strong> 창조론(59%), 진화론(34%), 모른다(7%)</div>
+                    <div class="stat-data-item" style="margin-bottom:0;"><strong>2025년:</strong> 창조론(48%), 진화론(45%), 모른다(7%)</div>
+                </div>
+
+                <div class="arrow-indicator-group">
+                    <div class="arrow-item">
+                        <span class="arrow-label">창조론</span>
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="down-blue">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                        <span class="arrow-text down-blue">24%</span>
+                    </div>
+                    <div class="arrow-item">
+                        <span class="arrow-label">진화론</span>
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="up-red">
+                            <line x1="12" y1="19" x2="12" y2="5"></line>
+                            <polyline points="5 12 12 5 19 12"></polyline>
+                        </svg>
+                        <span class="arrow-text up-red">22%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 1.5rem;">
+            대상
+            <span class="section-subtitle">(이런 분들은 참여해 보세요)</span>
+        </h2>
+
+        <div class="info-highlight-box target-box">
+            <span class="target-item">
+                1. 하나님을 믿지만, 이성적으로 확신이 부족한 사람
+            </span>
+            <span class="target-item">
+                2. <span class="color-red">빅뱅이론</span>과 <span class="color-red">진화론</span>이 과학적 사실이라고 생각되는 사람
+            </span>
+            <span class="target-item">
+                3. 다음세대를 전도하고 가르치려고 하는 사람
+            </span>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">강사</h2>
+        <div class="speaker-info">
+            <h3>정은일 목사</h3>
+            <ul>
+                <li>더행복해지는교회 담임목사 (기독교대한성결교회)</li>
+                <li>서울신대 신학과, 고려대 경제학과, 서강대 언론대학원</li>
+                <li>신의 발자국(쿰란), 최고의 선물(쿰란), 친절한 계시록(쿰란)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">관련영상보기</h2>
+        
+        <h3 style="font-size: 1.25rem; margin-top: 0; margin-bottom: 0.8rem; color: #2d3748;">지난 세미나 결과 및 후기</h3>
+        <a href="https://www.youtube.com/watch?v=91GtMUh7LWU" target="_blank" class="video-thumbnail-link" style="margin-bottom: 2rem;">
+            <div class="thumbnail-wrapper">
+                <img src="https://img.youtube.com/vi/91GtMUh7LWU/hqdefault.jpg" alt="결과 영상 썸네일">
+                <div class="play-button">▶</div>
+            </div>
+        </a>
+
+        <div class="result-chart">
+            <h3 class="chart-title">📈 세미나 참석자 인식 변화</h3>
+            <div class="chart-item" style="position: relative; padding-right: 65px;">
+                <div style="font-weight: bold; color: #2d3748; margin-bottom: 0.6rem;">✔️ 성경에 대해 확신을 갖게 된 사람</div>
+                <div class="circle-badge">+17명</div>
+                <div class="bar-row">
+                    <span class="bar-label">세미나 전</span>
+                    <div class="bar-track"><div class="bar-fill before" style="width: 35%;">9명</div></div>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">세미나 후</span>
+                    <div class="bar-track"><div class="bar-fill after" style="width: 100%;">26명</div></div>
+                </div>
+            </div>
+
+            <div class="chart-item" style="position: relative; padding-right: 65px;">
+                <div style="font-weight: bold; color: #2d3748; margin-bottom: 0.6rem;">✔️ 성경이 사실이라고 증명할 수 있다는 사람</div>
+                <div class="circle-badge" style="background-color: #805ad5;">+18명</div>
+                <div class="bar-row">
+                    <span class="bar-label">세미나 전</span>
+                    <div class="bar-track"><div class="bar-fill before" style="width: 5%;">1명</div></div>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">세미나 후</span>
+                    <div class="bar-track"><div class="bar-fill after" style="width: 100%;">19명</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+            <h2 class="section-title">일시 및 장소</h2>
+            <div class="schedule-box">
+                <span class="schedule-item">1. 일시 : 5월 9일(토) 오후 1-3시</span>
+                <span class="schedule-item">2. 장소 : 이디야카페(서울신대점) 지하 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;더행복해지는교회 비전홀</span>
+                <span class="free-text">(참가비는 무료입니다)</span>
+            </div>
+        </div>
+
+        <div class="free-seminar-notice">
+            📢 학생회나 청년부 등 교회에서 세미나를 신청하시면,<br>무료로 가서 강의해 드립니다.
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2>문의 및 신청</h2>
+        <div class="phone">010-2794-1984</div>
+        <p>정은일 목사</p>
+        <a href="sms:01027941984" class="apply-btn">문자로 참가 신청하기</a>
+    </section>
+</div>
+
+</body>
+</html>
